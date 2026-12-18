@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The desktop app's tokens (src/ui/tokens.css), dark mode. -->
+<resources>
+    <color name="canvas">#151211</color>
+    <color name="surface">#1E1A19</color>
+    <color name="soft">#262120</color>
+    <color name="ink">#F4EEEA</color>
+    <color name="on_ink">#1A1614</color>
+    <color name="text">#F4EEEA</color>
+    <color name="text_2">#B0A5A1</color>
+    <color name="text_3">#7D7370</color>
+    <color name="field_line">#7D7370</color>
+    <color name="rose">#3D1E1F</color>
+    <color name="rose_fg">#FAD4D4</color>
+</resources>

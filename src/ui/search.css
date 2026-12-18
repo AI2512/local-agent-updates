@@ -1,0 +1,82 @@
+/* search.css — the search bar above the conversation, and the button for earlier
+   messages. Colors come from tokens.css only. */
+
+#search {
+  flex: none;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+#search[hidden] { display: none; }
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 760px;
+  height: 48px;
+  margin: 0 auto;
+  padding: 0 24px;
+  color: var(--text-2);
+}
+
+.search-bar > svg { flex: none; }
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.search-input::placeholder { color: var(--text-2); }
+.search-input::-webkit-search-cancel-button { display: none; }
+.search-count { flex: none; font-size: 12px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.search-up svg { transform: rotate(180deg); }
+.search-bar .btn { flex: none; color: var(--text); }
+.search-bar .btn.on { background: var(--soft); }
+
+.search-results {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 50%;
+  width: min(712px, 100% - 48px);
+  max-height: min(400px, 60vh);
+  margin-top: 4px;
+  padding: 4px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+  transform: translateX(-50%);
+}
+
+.search-results[hidden] { display: none; }
+
+.search-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.search-hit:hover, .search-hit:focus-visible { background: var(--soft); }
+.search-hit-line { display: flex; gap: 12px; }
+.search-hit-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.search-hit-where { flex: none; font-size: 12px; line-height: 20px; color: var(--sand-mid); }
+.search-hit-text { font-size: 13px; line-height: 18px; color: var(--sand-mid); overflow-wrap: anywhere; }
+
+::highlight(found) { background-color: var(--butter); color: var(--butter-fg); }
+::highlight(found-here) { background-color: var(--butter-mid); color: var(--canvas); }
+
+/* The earlier messages wait here; scrolling up brings them too. */
+.older { align-self: center; }

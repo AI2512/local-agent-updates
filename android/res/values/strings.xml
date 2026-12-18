@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nekuro</string>
+
+    <!-- Start screen -->
+    <string name="start_title">Nekuro</string>
+    <string name="help_not_paired">Not paired yet. On your PC open Nekuro → Settings → Phone → Pair a phone, then scan the QR code with your camera or open the pairing link sent to Telegram.</string>
+    <string name="help_paired">This phone is paired with your PC. The address changes each time the PC opens a new connection; the newest one is in Telegram.</string>
+    <string name="address_label">Address from Telegram</string>
+    <string name="address_hint">https://…trycloudflare.com</string>
+    <string name="connect">Connect</string>
+    <string name="last_address">Last address</string>
+    <string name="last_caption">Last: %1$s</string>
+
+    <!-- Progress -->
+    <string name="connecting">Checking that %1$s is your PC…</string>
+    <string name="pairing">Pairing with %1$s…</string>
+    <string name="replace_pc">Pair with a new PC? This replaces the current one.</string>
+    <string name="pair">Pair</string>
+    <string name="forgotten">This phone is no longer paired.</string>
+
+    <!-- Errors, shown in the status line -->
+    <string name="err_empty">Paste the address from Telegram first.</string>
+    <string name="err_bad_address">That is not an address. Paste the https:// address or the localagent:// link from Telegram.</string>
+    <string name="err_bad_link">This Nekuro link is damaged. Open the newest link from Telegram.</string>
+    <string name="err_bad_pair_link">This pairing link is damaged or incomplete. Make a new one on your PC: Settings → Phone → Pair a phone.</string>
+    <string name="err_not_paired">Not paired yet. Pair this phone with your PC first.</string>
+    <string name="err_not_your_pc">This address is not your PC.</string>
+    <string name="err_network">Could not reach your PC: %1$s</string>
+    <string name="err_timeout">no answer in 15 seconds</string>
+    <string name="err_answer">The address answered, but not the way Nekuro does (HTTP %1$d). Check that remote control is on in Nekuro on your PC.</string>
+    <string name="err_refused">Your PC refused: %1$s</string>
+    <string name="err_pair_failed">Pairing failed: %1$s</string>
+    <string name="err_page">Could not open the page: %1$s</string>
+    <string name="err_page_http">Your PC answered HTTP %1$d for the page.</string>
+    <string name="err_other_site">The page tried to open another site inside the app, so it was stopped.</string>
+    <string name="err_renderer">The page stopped working. Connect again.</string>
+    <string name="no_app_for_link">No app on this phone can open that link.</string>
+    <string name="no_picker">No app on this phone can pick pictures.</string>
+</resources>

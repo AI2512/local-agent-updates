@@ -1,0 +1,19 @@
+{
+  "name": "local-agent",
+  "version": "1.1.0",
+  "private": true,
+  "description": "A desktop coding agent that works only in folders you allow",
+  "type": "module",
+  "main": "src/boot.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "package": "node scripts/package.mjs",
+    "register": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/register.ps1",
+    "unregister": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/register.ps1 -Remove",
+    "setup": "node scripts/setup.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.6.1"
+  }
+}

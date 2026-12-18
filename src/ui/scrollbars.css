@@ -1,0 +1,32 @@
+/* scrollbars.css — one quiet scrollbar for the whole app: a rounded thumb on
+   nothing, without arrows. It is faint until the pointer is over what scrolls,
+   and darker under the pointer. Colors come from tokens.css only. */
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner { background: transparent; }
+
+::-webkit-scrollbar-button { display: none; }
+
+/* The see-through border keeps the thumb slim and off the edge, but the whole
+   12px can be grabbed. */
+::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  min-width: 40px;
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+  background-color: color-mix(in srgb, var(--text-3) 45%, transparent);
+}
+
+:hover::-webkit-scrollbar-thumb { background-color: var(--text-3); }
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  border-width: 3px;
+  background-color: var(--text-2);
+}

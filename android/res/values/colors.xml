@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The desktop app's tokens (src/ui/tokens.css), light mode. Dark mode is in values-night. -->
+<resources>
+    <color name="canvas">#FBF8F6</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="soft">#F3EEEA</color>
+    <color name="ink">#221D1B</color>
+    <color name="on_ink">#FFFFFF</color>
+    <color name="text">#221D1B</color>
+    <color name="text_2">#766C69</color>
+    <color name="text_3">#A89E9A</color>
+    <!-- The address field's outline: 3:1 against the surface. -->
+    <color name="field_line">#8F8581</color>
+    <color name="rose">#FCE3E3</color>
+    <color name="rose_fg">#6E1D1D</color>
+
+    <!-- The launcher icon keeps its colors in both modes, like the desktop icon. -->
+    <color name="cat_body">#050404</color>
+    <color name="cat_rim">#8D817C</color>
+    <color name="cat_eye">#FFF6EE</color>
+    <color name="icon_light">#FBF8F6</color>
+</resources>

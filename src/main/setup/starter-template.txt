@@ -1,0 +1,43 @@
+@echo off
+title Qwen4 (close this window to stop)
+cd /d "%~dp0"
+rem Written by Nekuro (Set up Qwen). Its "Start Qwen4" button runs this file.
+set "URL=http://127.0.0.1:{{PORT}}"
+
+curl.exe -s -f -o nul --max-time 2 %URL%/health
+if not errorlevel 1 (
+  echo Qwen4 is already running.
+  exit /b 0
+)
+
+echo Loading Qwen4. The first start can take a few minutes, later ones about 30 seconds.
+echo Talk to him in the app, or open %URL% in a browser when he has loaded.
+echo Close this window to stop the model and free the memory.
+echo.
+
+rem The part of the model that stays in RAM is normal memory, not memory locked for the
+rem graphics card: locked memory can fail with "out of memory" although the card is empty.
+set "GGML_CUDA_NO_PINNED=1"
+if not exist "logs" mkdir "logs"
+if exist "logs\qwen4-run0.log" (
+  if exist "logs\previous" rmdir /s /q "logs\previous"
+  mkdir "logs\previous"
+  move /y "logs\qwen4-run*.log" "logs\previous\" >nul
+)
+rem After a crash it starts again by itself, up to 10 times, 30 seconds apart.
+set "TRIES=0"
+:run
+{{COMMAND}}
+set "CODE=%ERRORLEVEL%"
+if "%CODE%"=="0" goto stopped
+set /a TRIES+=1
+if %TRIES% GTR 10 goto stopped
+echo.
+echo Qwen4 stopped unexpectedly (code %CODE%). Starting it again in 30 seconds, try %TRIES% of 10.
+ping -n 31 127.0.0.1 >nul
+goto run
+
+:stopped
+echo.
+echo Qwen4 stopped. If you did not stop it yourself, the reason is in the lines above and in the logs folder.
+pause

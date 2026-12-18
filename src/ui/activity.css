@@ -1,0 +1,180 @@
+/* activity.css — the status line above the message box, and the menu of a task
+   in the left column. Colors come from tokens.css only; motion is in motion.css. */
+
+/* ---------------------------------------------------------------- status line */
+
+#activity {
+  flex: none;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+#activity[hidden] { display: none; }
+
+.activity-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+.activity-mark { flex: none; width: 40px; height: 40px; }
+
+.activity-label {
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* A reason is read in full. */
+.activity-label.wrap { white-space: normal; overflow: visible; padding: 4px 0; }
+.activity-line:has(.wrap) { height: auto; min-height: 44px; }
+
+.activity-more {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.activity-facts {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-fact.hot { color: var(--rose-mid); }
+
+/* How far the model is with reading the conversation. */
+.activity-track {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--soft);
+  overflow: hidden;
+  opacity: 0;
+}
+
+.activity-track.on { opacity: 1; }
+.leaving { overflow: hidden; pointer-events: none; }
+
+.activity-fill {
+  height: 100%;
+  background: var(--peach-mid);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ---------------------------------------------------------------- tool lines */
+
+/* The steps of one answer belong together: 8px between them, not the 28px
+   between one exchange and the next. */
+.tool + .tool { margin-top: -20px; }
+.msg-agent + .tool { margin-top: -16px; }
+
+/* ---------------------------------------------------------------- a task's row */
+
+.side-task { position: relative; }
+
+.side-task-more {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+}
+
+.side-task-place {
+  flex: none;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--butter-mid);
+}
+
+/* The button takes the place of the dot while the row is in use. */
+.side-task:hover .side-task-more,
+.side-task-more:focus-visible,
+.side-task-more[aria-expanded="true"] { opacity: 1; }
+
+.side-task:hover .side-task-dot, .side-task:hover .side-task-place,
+.side-task:has(.side-task-more:focus-visible, .side-task-more[aria-expanded="true"]) .side-task-dot { opacity: 0; }
+
+.side-task:hover .side-task-title { padding-right: 16px; }
+.side-task-more:hover { background: var(--line); }
+
+/* ---------------------------------------------------------------- top bar, when it is narrow */
+
+#center { container-type: inline-size; }
+
+#topbar-access {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#topbar-memory, #model-status, #effort-wrap { white-space: nowrap; flex: none; }
+
+/* The pills say what Qwen may do, so they are never cut: they get their own row. */
+@container (max-width: 1000px) {
+  #topbar { flex-wrap: wrap; height: auto; min-height: 48px; padding: 8px 16px; row-gap: 4px; }
+  #topbar-folder { max-width: 35%; }
+  #topbar-access { order: 1; flex-basis: 100%; }
+}
+
+@container (max-width: 640px) {
+  #effort-label { display: none; }
+}
+
+/* ---------------------------------------------------------------- menu */
+
+.menu {
+  position: fixed;
+  z-index: 30;
+  min-width: 160px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px 0 8px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.menu-item:hover, .menu-item:focus-visible { background: var(--soft); }
+.menu-item svg { color: var(--text-2); flex: none; }
+
+/* ---------------------------------------------------------------- small dialogs */
+
+.dialog-input {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+.dialog-text {
+  margin: 0;
+  color: var(--text-2);
+}

@@ -1,0 +1,37 @@
+/* frame.css — the window has no title bar of its own (main/frame.js): the top bars move
+   it, and Windows draws its three buttons over their right end. Only on the PC. */
+
+#topbar, #side-head, .panel-head { -webkit-app-region: drag; }
+
+#topbar :is(button, select, label, .pill), #side-head button, .panel-head button,
+#dialog-backdrop, #setup, .menu { -webkit-app-region: no-drag; }
+
+/* Room for the three buttons, as wide as Windows says they are. */
+#app {
+  --window-buttons: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw));
+}
+
+#topbar { padding-right: calc(8px + var(--window-buttons)); }
+
+/* With the changes open they stand over that panel instead. */
+#app.with-changes #topbar { padding-right: 16px; }
+.panel-head { padding-right: calc(8px + var(--window-buttons)); }
+
+/* Where the panel lies over the conversation, the bar below keeps its room. */
+@media (max-width: 1199px) {
+  #app.with-changes #topbar { padding-right: calc(8px + var(--window-buttons)); }
+}
+
+/* Still 48 high with one row, so its line meets the one in the left column. */
+@container (max-width: 1000px) {
+  #topbar { padding: 4px calc(8px + var(--window-buttons)) 4px 16px; }
+}
+
+#side-head {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 48px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+}

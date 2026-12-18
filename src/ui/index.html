@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+  <title>Nekuro</title>
+  <script src="theme-boot.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="conversation.css">
+  <link rel="stylesheet" href="message.css">
+  <link rel="stylesheet" href="diff.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="plan.css">
+  <link rel="stylesheet" href="dialog.css">
+  <link rel="stylesheet" href="settings.css">
+  <link rel="stylesheet" href="activity.css">
+  <link rel="stylesheet" href="character.css">
+  <link rel="stylesheet" href="setup.css">
+  <link rel="stylesheet" href="night.css">
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="frame.css">
+  <link rel="stylesheet" href="scrollbars.css">
+  <link rel="stylesheet" href="target.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="matrix.css">
+</head>
+<body>
+  <main id="app">
+    <aside id="sidebar" aria-label="Folders and tasks">
+      <div id="side-head"></div>
+      <div class="side-scroll" id="side-scroll"></div>
+      <div class="side-foot" id="side-foot"></div>
+    </aside>
+
+    <section id="center">
+      <div id="topbar">
+        <span id="topbar-folder">Nekuro</span>
+        <span id="topbar-access"></span>
+        <span id="topbar-spacer"></span>
+        <label id="effort-wrap" title="How deeply Qwen4 thinks before he acts. Smart: deeply when he starts, when something fails and when he checks his work, shorter in between.">
+          <span id="effort-label">Thinking</span>
+          <select id="effort-select" aria-label="Thinking depth">
+            <option value="low">Quick</option>
+            <option value="high">Normal</option>
+            <option value="xhigh" selected>Deep</option>
+            <option value="auto">Smart</option>
+          </select>
+        </label>
+        <span id="topbar-memory"></span>
+        <span id="model-status"></span>
+        <button id="update-btn" class="btn tonal" type="button" hidden>Update</button>
+        <button id="setup-btn" class="btn tonal" type="button" hidden>Set up Qwen</button>
+        <button id="search-btn" class="icon-btn" type="button" aria-label="Find in the chats" title="Find in the chats (Ctrl+F)"></button>
+        <button id="night-btn" class="icon-btn" type="button" aria-label="Night mode" title="Night mode"></button>
+        <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings" title="Settings"></button>
+        <button id="panel-toggle" class="icon-btn" type="button" aria-label="Show the changes panel" title="Changes"></button>
+      </div>
+      <div id="settings-banner" hidden></div>
+      <div id="search" role="search" hidden></div>
+      <div id="conversation-scroll">
+        <div id="conversation"></div>
+      </div>
+      <button id="latest-btn" type="button" hidden></button>
+      <div id="target" hidden></div>
+      <div id="activity" hidden></div>
+      <div id="plan" hidden></div>
+      <div id="notices"></div>
+      <div id="composer-wrap">
+        <div id="composer">
+          <div id="composer-attachments" hidden></div>
+          <textarea id="composer-input" rows="1" placeholder="Describe the task…" aria-label="Message"></textarea>
+          <div id="composer-row">
+            <span id="composer-hint"></span>
+            <button id="send-btn" type="button" aria-label="Send" title="Send"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="changes-panel" hidden aria-label="Changes"></aside>
+  </main>
+
+  <section id="setup" aria-label="Set up Qwen" hidden></section>
+
+  <div id="dialog-backdrop" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

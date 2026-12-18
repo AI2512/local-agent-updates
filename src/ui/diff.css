@@ -1,0 +1,71 @@
+/* diff.css — the diff of a change: lines, numbers, signs and the fold
+   button. Shared by the approval card and the changes panel. Colors come
+   from tokens.css only. */
+
+.diff {
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: var(--code);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.diff-line {
+  display: flex;
+  width: 100%;
+}
+
+.diff-line.diff-add { background: var(--mint); color: var(--mint-fg); }
+.diff-line.diff-remove { background: var(--rose); color: var(--rose-fg); }
+
+.diff-nums {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 0 8px;
+  color: var(--text-2);
+  user-select: none;
+}
+
+.diff-no {
+  width: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.diff-add .diff-no { color: var(--mint-mid); }
+.diff-remove .diff-no { color: var(--rose-mid); }
+
+.diff-sign {
+  flex: none;
+  width: 16px;
+  text-align: center;
+  user-select: none;
+}
+
+.diff-text {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  padding-right: 12px;
+  min-width: 0;
+}
+
+/* A diff longer than 40 lines starts folded: the first 40 lines show and
+   the toggle reveals the rest. */
+
+.diff-toggle {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: var(--code);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-2);
+  padding: 4px 12px;
+  background: var(--soft);
+}
+
+.diff-toggle:hover { color: var(--sand-mid); }
+
+.diff-rest[hidden] { display: none; }

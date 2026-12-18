@@ -1,0 +1,219 @@
+/* Hallmark · v2.0.0 · shape: app screen · theme: the project's own DESIGN.md · signature: Qwen, a small black pixel creature, sleeps until he is installed and then wakes up */
+/* critique: one choice, one sum, one ink button; the download is a bar, two captions and five plain steps */
+/* setup.css — the "Set up Qwen" page. Colors come from tokens.css only; motion
+   is in motion.css. */
+
+#setup {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  background: var(--canvas);
+}
+
+#setup[hidden] { display: none; }
+
+.setup-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 608px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 32px 24px;
+  justify-content: center;
+}
+
+.setup-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.setup-title + .setup-line { margin-top: -16px; }
+
+.setup-line {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--text-2);
+}
+
+.setup-notice {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  overflow-wrap: break-word;
+}
+
+.setup-notice.butter { background: var(--butter); color: var(--butter-fg); }
+.setup-notice.rose { background: var(--rose); color: var(--rose-fg); }
+
+/* ---------------------------------------------------------------- the choice */
+
+.setup-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.setup-label {
+  padding: 0 0 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+div.setup-group > .setup-label { padding: 0; }
+
+.setup-card {
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.setup-model {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.setup-model + .setup-model { border-top: 1px solid var(--line); }
+.setup-model input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+.setup-model:hover, .setup-model:active { background: var(--soft); }
+.setup-model:hover .setup-about, .setup-model:hover .setup-size { color: var(--sand-mid); }
+.setup-model:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; border-radius: 16px; }
+.setup-model input:focus-visible { outline: none; }
+
+.setup-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.setup-name { font-weight: 600; }
+
+.setup-about {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+.setup-size {
+  flex: none;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.setup-place {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+}
+
+.setup-path {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--code);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+.setup-sum {
+  margin: 0;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.setup-actions .btn:disabled { background: var(--soft); color: var(--text-3); cursor: default; }
+
+.setup-current { margin: 0; }
+
+/* ---------------------------------------------------------------- the job */
+
+.setup-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setup-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.setup-fill {
+  height: 100%;
+  background: var(--peach-mid);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.setup-captions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.setup-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.setup-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+}
+
+.setup-step.active { color: var(--text); font-weight: 600; }
+
+.setup-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--mint-mid);
+}
+
+.setup-step.open .setup-mark::before,
+.setup-step.active .setup-mark::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.setup-step.active .setup-mark::before { background: var(--peach-mid); }

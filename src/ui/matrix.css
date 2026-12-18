@@ -1,0 +1,66 @@
+/* matrix.css — the looks of the hacker theme (/matrix, theme.js): the letters of a
+   terminal, sharp corners and a little light. Its colors are in tokens.css. */
+
+#rain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+#rain[hidden] { display: none; }
+#center { isolation: isolate; }
+
+#rain-over {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--canvas);
+  pointer-events: none;
+}
+
+#rain-over canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; }
+
+#rain-over p {
+  position: relative;
+  min-width: 18ch;
+  margin: 0;
+  padding: 12px 20px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--code);
+  font-size: 24px;
+  line-height: 32px;
+}
+
+#rain-over p::after { content: "▮"; }
+#rain-over.leaving-rain { opacity: 0; }
+
+:root[data-theme="matrix"] {
+
+  body { letter-spacing: -0.2px; }
+
+  .btn, .pill, .side-row, .side-task-row, .menu, .menu-item, .icon-btn, .home-row, .home-add, #composer, #send-btn,
+  .notice, .dialog, .code-block, .md-code, .approval-card, .approval-note, .dialog-input, .tool-line, .thinking-toggle,
+  .plan-head, .plan-step, .msg-user-text, .msg-edit, .msg-edit textarea, .set-card, .settings-tab, .choice, .choice label,
+  .target-head, .target-body, #latest-btn { border-radius: 2px; }
+
+  /* On black a shadow says nothing; a thin line does. */
+  #composer, .home-add, .code-block, .approval-card, .dialog, .menu, .msg-user-text { box-shadow: inset 0 0 0 1px var(--line); }
+  #composer:focus-within, .home-add:focus-within { box-shadow: inset 0 0 0 1px var(--ink), var(--glow-box); }
+
+  .home-title, .home-tile-value { color: var(--ink); text-shadow: var(--glow-text); }
+  .home-heading::before { content: "> "; color: var(--ink); }
+  .home-title { letter-spacing: -1px; }
+  .home-title::after { content: "▮"; margin-left: 4px; font-size: 0.8em; }
+
+  #composer-input { caret-color: var(--ink); }
+  #composer-hint::before { content: "nekuro@pc:~$ "; color: var(--ink); }
+
+  ::selection { background: var(--ink); color: var(--on-ink); }
+}

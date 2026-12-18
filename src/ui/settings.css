@@ -1,0 +1,113 @@
+/* settings.css — Settings: the pages at the left, one page at the right, made of
+   white cards with rows (settings-parts.js). Colors come from tokens.css only. */
+
+.settings-dialog {
+  width: 800px;
+  height: min(680px, calc(100vh - 48px));
+  padding: 0;
+  gap: 0;
+  flex-direction: row;
+  overflow: hidden;
+}
+
+.settings-side {
+  width: 208px;
+  flex: none;
+  background: var(--side);
+  padding: 24px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.settings-side .dialog-title { padding: 0 12px; }
+.settings-tabs { display: flex; flex-direction: column; gap: 4px; }
+
+.settings-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  color: var(--text);
+}
+.settings-tab svg { color: var(--text-2); flex: none; }
+.settings-tab:hover, .settings-tab[aria-selected="true"] { background: var(--soft); }
+.settings-tab[aria-selected="true"] { font-weight: 600; }
+.settings-tab[aria-selected="true"] svg { color: var(--text); }
+
+.settings-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.settings-panel { flex: 1; min-height: 0; overflow-y: auto; padding: 24px; }
+.settings-page { display: flex; flex-direction: column; gap: 24px; }
+.settings-page[hidden] { display: none; }
+.settings-foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--line); }
+.settings-foot .dialog-error { flex: 1; }
+
+/* What he may do right now. */
+.set-now { display: flex; align-items: center; gap: 12px; }
+.set-now .qwen { flex: none; }
+.set-now-text { margin: 0; font-size: 14px; line-height: 20px; }
+
+.set-group { display: flex; flex-direction: column; gap: 8px; }
+.set-label { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
+.set-card { background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-card); }
+.set-row { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.set-row + .set-row, .remote-devices .set-row { border-top: 1px solid var(--line); }
+.set-main { display: flex; align-items: center; gap: 16px; }
+label.set-main { cursor: pointer; }
+.set-words { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.set-name { font-size: 14px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.set-about, .set-now-text, .set-more > p { text-wrap: pretty; }
+.set-about { margin: 0; font-size: 13px; line-height: 18px; color: var(--text-2); }
+.set-main .btn { flex: none; }
+
+.set-more { font-size: 13px; line-height: 18px; color: var(--text-2); }
+.set-more summary { display: inline-flex; align-items: center; min-height: 28px; margin: -4px 0; cursor: pointer; font-weight: 500; list-style: none; border-radius: 8px; }
+.set-more summary::after { content: ""; width: 6px; height: 6px; margin-left: 8px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-2px) rotate(45deg); }
+.set-more[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.set-more summary:hover { color: var(--text); }
+.set-more > p { margin: 8px 0 0; }
+
+/* A switch: a real checkbox, drawn as a track with a thumb. */
+.switch {
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--text-2);
+  cursor: pointer;
+}
+.switch::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 4px;
+  border-radius: 50%;
+  background: var(--text-2);
+  transform: scale(0.75);
+}
+.switch:checked { background: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.switch:checked::before { background: var(--on-ink); transform: translateX(16px); }
+
+/* The browser, and the extension in the person's own one. */
+.set-under, .set-browser { display: flex; flex-direction: column; gap: 12px; }
+.set-under { padding-top: 4px; }
+.set-under[hidden] { display: none; }
+.set-ext { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.set-steps { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; align-self: stretch; font-size: 13px; line-height: 18px; }
+.set-more .set-steps { margin: 12px 0; color: var(--text); }
+.set-line { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.set-line .dialog-path { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.set-line input { flex: 1; min-width: 0; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; }
+
+/* The phone. */
+.remote-pair { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.remote-pair:empty { display: none; }
+.remote-qr { width: 220px; height: 220px; border-radius: 12px; }
+.remote-actions { display: flex; flex-wrap: wrap; gap: 8px; }

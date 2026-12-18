@@ -1,0 +1,67 @@
+@font-face { font-family: Onest; src: url("assets/fonts/Onest-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: Onest; src: url("assets/fonts/Onest-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: Onest; src: url("assets/fonts/Onest-SemiBold.ttf"); font-weight: 600; }
+:root {
+  color-scheme: light dark;
+  --font: Onest, "Segoe UI", sans-serif;
+  --code: "Cascadia Mono", Consolas, monospace;
+  --canvas: #fbf8f6; --side: #f7f3f0; --soft: #f3eeea; --surface: #ffffff;
+  --ink: #221d1b; --ink-hover: #4a423f; --on-ink: #ffffff;
+  --text: #221d1b; --text-2: #766c69; --text-3: #a89e9a;
+  --link: #4f5bd5; --line: #ebe4df;
+  --peach: #ffe6da;  --peach-fg: #5a2516;  --peach-mid: #9a4a33;
+  --mint: #ddf3ea;   --mint-fg: #1f4e3d;   --mint-mid: #2f6b55;
+  --lilac: #ece6ff;  --lilac-fg: #33276e;  --lilac-mid: #4b3a9e;
+  --butter: #fff1d1; --butter-fg: #5c3b06; --butter-mid: #8a5a0b;
+  --sky: #e1eefb;    --sky-fg: #183865;    --sky-mid: #2c5592;
+  --rose: #fce3e3;   --rose-fg: #6e1d1d;   --rose-mid: #a23a3a;
+  --sand: #f1ece8;   --sand-fg: #3a322f;   --sand-mid: #6f6461;
+  --scrim: rgb(34 29 27 / 0.35);
+  --qwen: #14100e; --qwen-rim: transparent; --qwen-eye: #fff6ee; --qwen-gold: #f2c14e;
+  --qwen-hood: #3d4a44; --qwen-string: #93a39b; --qwen-screen: #0d1a13; --qwen-glow: #4ade80;
+  --shadow-card: 0 1px 2px rgb(58 42 34 / 0.035), 0 3px 16px rgb(58 42 34 / 0.03);
+  --shadow-float: 0 1px 3px rgb(58 42 34 / 0.06), 0 14px 34px rgb(58 42 34 / 0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #151211; --side: #1e1a19; --soft: #262120; --surface: #1e1a19;
+    --ink: #f4eeea; --ink-hover: #d9d0cb; --on-ink: #1a1614;
+    --text: #f4eeea; --text-2: #b0a5a1; --text-3: #7d7370;
+    --link: #a5adf5; --line: #332c2a;
+    --peach: #3b2219;  --peach-fg: #ffd9c8;  --peach-mid: #e7a68c;
+    --mint: #16322a;   --mint-fg: #c9eedf;   --mint-mid: #8fcdb3;
+    --lilac: #29223f;  --lilac-fg: #e2daff;  --lilac-mid: #b2a3f0;
+    --butter: #3a2d12; --butter-fg: #ffe9b8; --butter-mid: #e2bb6a;
+    --sky: #172a3f;    --sky-fg: #d3e5fa;    --sky-mid: #94b7e3;
+    --rose: #3d1e1f;   --rose-fg: #fad4d4;   --rose-mid: #e59a9a;
+    --sand: #2a2522;   --sand-fg: #ede5e0;   --sand-mid: #b3a7a1;
+    --scrim: rgb(0 0 0 / 0.45);
+    --qwen: #050404; --qwen-rim: #8d817c; --qwen-eye: #fff6ee; --qwen-gold: #f2c14e;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 3px 16px rgb(0 0 0 / 0.2);
+    --shadow-float: 0 1px 3px rgb(0 0 0 / 0.4), 0 14px 34px rgb(0 0 0 / 0.45);
+  }
+}
+
+/* The hacker theme (/matrix): light on black, whatever Windows is set to. What is wrong stays
+   red and what waits stays amber, so a color still says the same thing. */
+:root[data-theme="matrix"] {
+  color-scheme: dark;
+  --font: "Cascadia Mono", Consolas, monospace;
+  --canvas: #030805; --side: #050d08; --soft: #0c1d13; --surface: #07120b;
+  --ink: #39ff7a; --ink-hover: #7dffa8; --on-ink: #021006;
+  --text: #c3f7d2; --text-2: #6bbd89; --text-3: #478a61;
+  --link: #5fe0ff; --line: #14351f;
+  --peach: #0b2a17;  --peach-fg: #b6ffcd;  --peach-mid: #39ff7a;
+  --mint: #0b2a17;   --mint-fg: #b6ffcd;   --mint-mid: #2fe06c;
+  --lilac: #1d1838;  --lilac-fg: #e0d6ff;  --lilac-mid: #b79bff;
+  --butter: #2b2208; --butter-fg: #ffe7a3; --butter-mid: #ffc94d;
+  --sky: #07242d;    --sky-fg: #c5f3ff;    --sky-mid: #5fe0ff;
+  --rose: #330c12;   --rose-fg: #ffc9cf;   --rose-mid: #ff6b7a;
+  --sand: #0c1d13;   --sand-fg: #c3f7d2;   --sand-mid: #8fd9a8;
+  --scrim: rgb(0 6 2 / 0.7);
+  --qwen: #020403; --qwen-rim: #1f7a45; --qwen-eye: #e8fff0; --qwen-gold: #ffc94d;
+  --qwen-hood: #14532f; --qwen-string: #b9f7cb; --qwen-screen: #04140a; --qwen-glow: #39ff7a;
+  --glow-text: 0 0 16px rgb(57 255 122 / 0.45); --glow-box: 0 0 20px rgb(57 255 122 / 0.12);
+  --shadow-card: 0 0 0 1px var(--line);
+  --shadow-float: 0 0 0 1px var(--line), 0 14px 34px rgb(0 0 0 / 0.6);
+}

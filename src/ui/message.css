@@ -1,0 +1,64 @@
+/* message.css — the person's messages: sent, waiting to be read, with pictures.
+   Colors come from tokens.css only. */
+
+.msg-user {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.msg-user-text {
+  background: var(--soft);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 12px 16px;
+  max-width: 560px;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* Written, but not read by Qwen yet. */
+.msg-user.waiting { flex-direction: column; align-items: flex-end; gap: 4px; }
+.msg-user.waiting .msg-user-text { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+
+.msg-user-note {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* The diff styles live in diff.css. */
+
+/* The pictures attached to a message, and the quiet line shown while the
+   agent reviews its own work before finishing. */
+.msg-user-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.msg-user-image {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+/* Edit and "Go back to here": at the left of the message, when the pointer is over it. */
+.msg-user { gap: 8px; }
+.msg-user-tools { order: -1; align-self: center; display: flex; gap: 4px; opacity: 0; }
+.msg-user:hover .msg-user-tools, .msg-user-tools:focus-within { opacity: 1; }
+.msg-user-tools .icon-btn { width: 28px; height: 28px; }
+@media (hover: none) { .msg-user-tools { opacity: 1; } }
+
+.msg-user.editing > :not(.msg-edit) { display: none; }
+.msg-edit { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 12px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-card); }
+.msg-edit textarea { width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px; border: 0; border-radius: 8px; resize: none; background: none; color: var(--text); font: inherit; line-height: 20px; }
+.msg-edit textarea:focus-visible { outline: none; }
+.msg-edit:focus-within { box-shadow: var(--shadow-card), inset 0 0 0 1px var(--text-3); }
+.msg-edit-note { margin: 0; padding: 0 8px; font-size: 13px; line-height: 18px; color: var(--text-2); }
+.msg-edit .check-row { padding: 0 8px; }
+/* One ink button on the screen: while a message is edited, that is its Send. */
+#app:has(.msg-edit) #send-btn { background: var(--soft); color: var(--text); }

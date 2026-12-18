@@ -1,0 +1,7 @@
+{
+  "nodePath": "C:\\Program Files\\nodejs\\node.exe",
+  "nodeMajor": 26,
+  "gitPath": "C:\\Program Files\\Git\\cmd\\git.exe",
+  "modelStarter": "C:\\Qwen4\\Start Qwen4.bat",
+  "modelUrl": "http://127.0.0.1:8080"
+}

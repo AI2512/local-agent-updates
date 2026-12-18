@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Nekuro",
+  "version": "1.2.0",
+  "description": "Lets Qwen use this browser, only in a window and tabs he opens himself, and only on sites you approve in Nekuro.",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "storage",
+    "alarms",
+    "tabGroups",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Nekuro",
+    "default_popup": "options.html"
+  },
+  "minimum_chrome_version": "116"
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nekuro</title>
+  <style>
+    body { font: 14px/1.45 "Segoe UI", sans-serif; margin: 20px; width: 380px; color: #221d1b; background: #fbf8f6; }
+    h1 { font-size: 17px; margin: 0 0 8px; }
+    p { margin: 6px 0; color: #766c69; }
+    input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #ebe4df; border-radius: 10px; font: inherit; }
+    button { margin-top: 10px; padding: 8px 16px; border: 0; border-radius: 999px; background: #221d1b; color: #fff; font: inherit; cursor: pointer; }
+    #status { margin-top: 12px; padding: 8px 10px; border-radius: 10px; background: #f3eeea; color: #3a322f; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #151211; color: #f4eeea; }
+      p { color: #b0a5a1; }
+      input { background: #1e1a19; color: #f4eeea; border-color: #332c2a; }
+      button { background: #f4eeea; color: #1a1614; }
+      #status { background: #262120; color: #d9d0cb; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Nekuro</h1>
+  <p>Paste the key from Nekuro: Settings, What Qwen may do, Use the web.</p>
+  <input id="key" type="password" autocomplete="off" spellcheck="false" aria-label="Key from Nekuro">
+  <button id="save" type="button">Save</button>
+  <div id="status">…</div>
+  <p>Qwen works only in a window he opens, and Nekuro asks you before he uses each site.</p>
+  <script src="options.js"></script>
+</body>
+</html>

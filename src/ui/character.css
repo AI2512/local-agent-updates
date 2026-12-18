@@ -1,0 +1,22 @@
+/* character.css — the colors of Qwen's pixels (character.js, pixels.js). He moves in
+   frames, eight a second, so there is nothing to animate here. Colors come from
+   tokens.css only. */
+
+.qwen { display: block; flex: none; overflow: visible; }
+.px-body { fill: var(--qwen); }
+.px-hood { fill: var(--qwen-hood); }
+.px-string { fill: var(--qwen-string); }
+.px-screen { fill: var(--qwen-screen); }
+.px-rim { fill: var(--qwen-rim); }
+.px-eye { fill: var(--qwen-eye); }
+/* In the hood only his eyes light up. */
+.qwen.hacker .px-eye { fill: var(--qwen-glow); }
+.px-page { fill: var(--qwen-eye); }
+.px-soft { fill: var(--text-3); }
+.px-metal { fill: var(--sand-mid); }
+.px-wood { fill: var(--butter-mid); }
+.px-butter { fill: var(--qwen-gold); }
+.px-peach { fill: var(--peach-mid); }
+.px-sky { fill: var(--sky-mid); }
+.px-lilac { fill: var(--lilac-mid); }
+.px-mint { fill: var(--mint-mid); }

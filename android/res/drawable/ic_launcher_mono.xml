@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The same cat in one color, with open eyes, for launchers that tint their icons.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M33,30h3v3h-3zM66,30h3v3h-3zM30,33h9v3h-9zM63,33h9v3h-9zM30,36h12v3h-12zM60,36h12v3h-12zM30,39h42v3h-42zM30,42h42v3h-42zM30,45h42v3h-42zM30,48h12v3h-12zM45,48h12v3h-12zM60,48h12v3h-12zM30,51h12v3h-12zM45,51h12v3h-12zM60,51h15v3h-15zM30,54h48v3h-48zM30,57h48v3h-48zM30,60h48v3h-48zM30,63h45v3h-45zM30,66h42v3h-42zM33,69h36v3h-36zM36,72h12v3h-12zM54,72h12v3h-12zM39,75h6v3h-6zM57,75h6v3h-6z" />
+</vector>

@@ -1,0 +1,224 @@
+/* home.css — the home screen (home-view.js). Colors come from tokens.css only. */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 8px 0 16px;
+}
+
+/* ---------------------------------------------------------------- the top */
+
+.home-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.home-words { min-width: 0; }
+.home-words .btn.primary { margin-top: 16px; }
+
+.home-title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+
+.home-line {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.home-line strong { color: var(--text); font-weight: 600; }
+
+.home-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.home-starters .btn { font-weight: 500; }
+
+/* ---------------------------------------------------------------- parts */
+
+.home-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.home-columns > :only-child { grid-column: 1 / -1; }
+
+@container (max-width: 640px) {
+  .home-columns { grid-template-columns: minmax(0, 1fr); }
+  .home-hero { align-items: flex-start; }
+}
+
+.home-part { min-width: 0; }
+
+.home-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.home-heading {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.home-clear { height: 24px; margin: -2px -4px 0 0; padding: 0 8px; font-size: 12px; font-weight: 500; color: var(--text-2); }
+.home-clear[hidden] { display: none; }
+
+.home-about, .home-none {
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.home-none, .home-numbers p { margin: 0; }
+
+.home-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + 16px);
+  min-height: 36px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.home-row:hover { background: var(--soft); }
+
+.home-task-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-task .home-about { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- to-dos */
+
+.home-add {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  padding: 0 4px 0 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* The box lights up, not the text line in it. */
+.home-add:focus-within, #composer:focus-within { box-shadow: var(--shadow-card), 0 0 0 1px var(--text-3); }
+.home-input:focus-visible, #composer-input:focus-visible { outline: none; }
+
+.home-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.home-input::placeholder { color: var(--text-2); }
+
+.home-todos {
+  max-height: 252px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.home-todo label {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.home-todo input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--ink); }
+.home-todo.done label { color: var(--text-2); text-decoration: line-through; }
+.home-todo .icon-btn { width: 28px; height: 28px; opacity: 0; }
+.home-todo:hover .icon-btn, .home-todo .icon-btn:focus-visible { opacity: 1; }
+.home-todo .icon-btn:hover { background: var(--line); }
+
+.home-problem { margin: 4px 0 0; color: var(--rose-mid); font-size: 13px; }
+.home-problem[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- numbers */
+
+.home-numbers { display: flex; flex-direction: column; gap: 16px; }
+.home-numbers:empty { display: none; }
+.home-numbers .home-heading { margin: 0; }
+
+.home-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px 32px;
+}
+
+.home-tile { display: flex; flex-direction: column; }
+.home-tile-name { color: var(--text-2); font-size: 13px; line-height: 20px; }
+
+.home-tile-value {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+
+.home-chart { display: flex; flex-direction: column; gap: 8px; }
+
+.home-bars {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  height: 72px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* The whole column answers the pointer, not only the bar in it. */
+.home-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 4px 4px 0 0;
+}
+
+.home-bar span {
+  width: min(24px, calc(100% - 4px));
+  border-radius: 4px 4px 0 0;
+  background: var(--peach-mid);
+}
+
+.home-bar.guessed span { opacity: 0.5; }
+.home-bar:hover, .home-bar:focus-visible { background: var(--soft); }
+.home-bar:focus-visible { outline-offset: -2px; }
+
+.home-ends { display: flex; justify-content: space-between; }
+.home-compare { color: var(--text-2); font-size: 13px; line-height: 20px; }
+.home-compare strong { color: var(--text); font-weight: 600; }

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-setup/
+dist-update/
+
+# The paths of one PC. Start from config/settings.example.json.
+config/settings.json
+
+# Built from android/, and the key that signs the phone app.
+android/build/
+android/keystore/
+
+*.pem
+*.jks

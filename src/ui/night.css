@@ -1,0 +1,42 @@
+/* night.css — the night mode dialog and its button. Colors come from tokens.css
+   only. */
+
+.night-dialog { width: 480px; max-height: calc(100vh - 48px); overflow-y: auto; }
+
+.night-fields { display: flex; gap: 16px; }
+.night-field { display: flex; flex: 1; flex-direction: column; gap: 4px; }
+.night-field .dialog-input { width: 100%; height: 40px; }
+
+.night-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.night-list li { display: flex; align-items: center; gap: 8px; min-height: 24px; }
+.night-list li span { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.night-list svg { flex: none; color: var(--mint-mid); }
+.night-list .bad svg { color: var(--butter-mid); }
+.night-list .btn { flex: none; }
+
+.night-figures {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 24px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.night-figures dt { color: var(--text-2); }
+.night-figures dd { margin: 0; font-weight: 600; }
+
+.night-checks { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.night-checks th { padding: 4px 0; text-align: left; font-size: 12px; font-weight: 500; color: var(--text-2); }
+.night-checks td { padding: 4px 0; border-top: 1px solid var(--line); }
+
+.night-problem { margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--butter); color: var(--butter-fg); }
+
+#night-btn.on { background: var(--lilac); color: var(--lilac-mid); }

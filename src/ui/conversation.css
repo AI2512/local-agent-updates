@@ -1,0 +1,315 @@
+/* conversation.css — the conversation column: messages, Markdown, thinking,
+   tool lines, approval cards and diffs. Colors come from tokens.css only. */
+
+#center {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+
+#conversation-scroll {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+#conversation {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ---------------------------------------------------------------- messages */
+
+.msg-agent { min-width: 0; }
+
+.msg-agent-body {
+  font-size: 15px;
+  line-height: 24px;
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------- markdown */
+
+.md-p { margin: 0 0 12px; }
+.md-p:last-child { margin-bottom: 0; }
+
+.md-heading {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  margin: 16px 0 8px;
+}
+
+.md-list { margin: 0 0 12px; padding-left: 24px; }
+.md-list .md-list { margin-bottom: 0; }
+
+.md-code {
+  font-family: var(--code);
+  font-size: 13px;
+  line-height: 20px;
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 1px 4px;
+}
+
+.md-link { color: var(--link); }
+
+.md-link-href {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.md-link-href::before { content: " ("; }
+.md-link-href::after { content: ")"; }
+
+.md-table {
+  border-collapse: collapse;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.md-table th, .md-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.md-table th { font-weight: 600; }
+
+/* code blocks */
+
+.code-block {
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  margin: 0 0 12px;
+  overflow: hidden;
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 4px 8px 0;
+}
+
+.code-lang {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-right: auto;
+  padding-left: 8px;
+}
+
+.code-copy { height: 28px; font-size: 13px; }
+
+.code-pre {
+  margin: 0;
+  padding: 12px 16px;
+  font-family: var(--code);
+  font-size: 13px;
+  line-height: 20px;
+  /* A command is never cut: it wraps instead of scrolling. */
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------- thinking */
+
+.thinking { margin: 0 0 8px; }
+
+.thinking-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+}
+
+.thinking-toggle:hover { background: var(--soft); color: var(--sand-mid); }
+
+.thinking-body {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  border-left: 2px solid var(--line);
+  padding: 4px 0 4px 12px;
+  margin: 4px 0 8px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+/* ---------------------------------------------------------------- tool lines */
+
+.tool { min-width: 0; }
+
+.tool-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+  border-radius: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+}
+
+.tool-line:hover { background: var(--soft); color: var(--sand-mid); }
+.tool-line svg { color: var(--text-2); flex: none; }
+.tool-line:hover svg { color: var(--sand-mid); }
+
+.tool-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tool-state {
+  font-size: 12px;
+  font-weight: 500;
+  flex: none;
+}
+
+.tool-state-failed { color: var(--rose-mid); }
+
+.tool-details {
+  padding: 4px 0 4px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* display: flex above would win over the hidden attribute, so the closed
+   state needs its own rule: a tool line shows its details only when open. */
+.tool-details[hidden] { display: none; }
+
+.tool-args {
+  font-family: var(--code);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.tool-output {
+  font-family: var(--code);
+  font-size: 13px;
+  line-height: 20px;
+  margin: 0;
+  max-height: 240px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+/* ---------------------------------------------------------------- approval cards */
+
+.approval-card {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.approval-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.approval-title {
+  font-weight: 600;
+  font-family: var(--code);
+  font-size: 13px;
+  /* The command is shown in full, wrapped and never cut. */
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.approval-add {
+  color: var(--mint-mid);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.approval-remove {
+  color: var(--rose-mid);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.approval-head .pill { margin-left: auto; }
+
+.approval-why {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+.approval-folder {
+  margin: 0;
+  font-family: var(--code);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+  overflow-wrap: break-word;
+}
+
+.approval-note {
+  font: inherit;
+  color: var(--text);
+  background: var(--soft);
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  resize: vertical;
+}
+
+.approval-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+
+.review-line {
+  font-size: 12px;
+  color: var(--text-2);
+  padding: 4px 2px;
+}
+/* A picture on an "ask" card: what Qwen sees before acting (computer use). */
+.approval-image {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  margin: 8px 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Nekuro</title>
+  <script src="/ui/theme-boot.js"></script>
+  <link rel="stylesheet" href="/ui/tokens.css">
+  <link rel="stylesheet" href="/ui/styles.css">
+  <link rel="stylesheet" href="/ui/conversation.css">
+  <link rel="stylesheet" href="/ui/message.css">
+  <link rel="stylesheet" href="/ui/diff.css">
+  <link rel="stylesheet" href="/ui/workspace.css">
+  <link rel="stylesheet" href="/ui/plan.css">
+  <link rel="stylesheet" href="/ui/dialog.css">
+  <link rel="stylesheet" href="/ui/settings.css">
+  <link rel="stylesheet" href="/ui/activity.css">
+  <link rel="stylesheet" href="/ui/character.css">
+  <link rel="stylesheet" href="/ui/setup.css">
+  <link rel="stylesheet" href="/ui/night.css">
+  <link rel="stylesheet" href="/ui/search.css">
+  <link rel="stylesheet" href="/ui/home.css">
+  <link rel="stylesheet" href="/ui/scrollbars.css">
+  <link rel="stylesheet" href="/ui/target.css">
+  <link rel="stylesheet" href="/ui/motion.css">
+  <link rel="stylesheet" href="/ui/matrix.css">
+  <link rel="stylesheet" href="/app/phone.css">
+</head>
+<body class="phone">
+  <div id="phone-banner" hidden></div>
+  <main id="app">
+    <aside id="sidebar" aria-label="Folders and tasks">
+      <div class="side-scroll" id="side-scroll"></div>
+      <div class="side-foot" id="side-foot"></div>
+    </aside>
+    <div id="phone-scrim" hidden></div>
+
+    <section id="center">
+      <div id="topbar">
+        <button id="phone-menu" class="icon-btn" type="button" aria-label="Folders and tasks" title="Folders and tasks"></button>
+        <span id="topbar-folder">Nekuro</span>
+        <span id="topbar-access"></span>
+        <span id="topbar-spacer"></span>
+        <label id="effort-wrap" title="How deeply the agent thinks before it acts">
+          <span id="effort-label">Thinking</span>
+          <select id="effort-select" aria-label="Thinking depth">
+            <option value="low">Quick</option>
+            <option value="high">Normal</option>
+            <option value="xhigh" selected>Deep</option>
+            <option value="auto">Smart</option>
+          </select>
+        </label>
+        <span id="topbar-memory"></span>
+        <span id="model-status"></span>
+        <button id="update-btn" class="btn tonal" type="button" hidden>Update</button>
+        <button id="setup-btn" class="btn tonal" type="button" hidden>Set up Qwen</button>
+        <button id="search-btn" class="icon-btn" type="button" aria-label="Find in the chats" title="Find in the chats (Ctrl+F)"></button>
+        <button id="night-btn" class="icon-btn" type="button" aria-label="Night mode" title="Night mode"></button>
+        <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings" title="Settings"></button>
+        <button id="panel-toggle" class="icon-btn" type="button" aria-label="Show the changes panel" title="Changes"></button>
+      </div>
+      <div id="settings-banner" hidden></div>
+      <div id="search" role="search" hidden></div>
+      <div id="conversation-scroll">
+        <div id="conversation"></div>
+      </div>
+      <button id="latest-btn" type="button" hidden></button>
+      <div id="target" hidden></div>
+      <div id="activity" hidden></div>
+      <div id="plan" hidden></div>
+      <div id="notices"></div>
+      <div id="composer-wrap">
+        <div id="composer">
+          <div id="composer-attachments" hidden></div>
+          <textarea id="composer-input" rows="1" placeholder="Describe the task…" aria-label="Message"></textarea>
+          <div id="composer-row">
+            <button id="phone-attach" class="icon-btn" type="button" aria-label="Add a picture" title="Add a picture"></button>
+            <span id="composer-hint"></span>
+            <button id="send-btn" type="button" aria-label="Send" title="Send"></button>
+          </div>
+          <input id="phone-file" type="file" accept="image/*" multiple hidden>
+        </div>
+      </div>
+    </section>
+
+    <aside id="changes-panel" hidden aria-label="Changes"></aside>
+  </main>
+
+  <section id="setup" hidden></section>
+
+  <div id="dialog-backdrop" hidden></div>
+
+  <script src="/app/remote-agent.js"></script>
+  <script type="module" src="/app/phone.js"></script>
+  <script type="module" src="/ui/app.js"></script>
+</body>
+</html>

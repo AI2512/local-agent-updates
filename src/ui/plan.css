@@ -1,0 +1,84 @@
+/* plan.css — Qwen's plan above the message box: the line that folds it and the
+   steps. Colors come from tokens.css only; motion is in motion.css. */
+
+#plan {
+  flex: none;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+#plan[hidden] { display: none; }
+
+.plan-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  color: var(--text-2);
+}
+
+.plan-head:hover { background: var(--soft); color: var(--sand-mid); }
+
+.plan-chevron { display: inline-flex; flex: none; width: 16px; }
+.plan-title { flex: none; font-weight: 600; color: var(--text); }
+
+/* Folded, the line names the step he is on. */
+.plan-now {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plan-now[hidden] { display: none; }
+
+.plan-count {
+  flex: none;
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A long plan scrolls here instead of pushing the conversation away. */
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: min(188px, 18vh);
+  overflow-y: auto;
+  padding: 4px 0 8px;
+}
+
+.plan-list[hidden] { display: none; }
+
+.plan-step {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.plan-step.active {
+  background: var(--peach);
+  color: var(--peach-fg);
+  font-weight: 500;
+}
+
+.plan-step.done { color: var(--text-2); }
+
+.plan-mark { flex: none; width: 16px; text-align: center; }

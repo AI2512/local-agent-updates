@@ -1,0 +1,162 @@
+/* motion.css — how things move. Everything here moves only opacity and
+   transform (opening lines also their height), so it stays smooth next to a
+   model that uses the whole graphics card. Nothing moves with reduced motion.
+
+   Times: 120 ms for hover and press, 160 ms for leaving, 240 ms for arriving.
+   The marks that repeat say that something is really going on, and they step
+   25 times a second instead of at every screen refresh. */
+
+:root {
+  --arrive: cubic-bezier(0.22, 1, 0.36, 1);
+  /* A small overshoot, for things that answer a press or finish. */
+  --spring: linear(0, 0.34 9%, 0.82 20%, 1.07 31%, 1.12 38%, 1.07 49%, 1 62%, 0.985 74%, 1);
+  interpolate-size: allow-keywords;
+}
+
+/* A closed line points to the right, an open one down. */
+.thinking-toggle[aria-expanded="false"] svg,
+.plan-head[aria-expanded="false"] svg { transform: rotate(-90deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ------------------------------------------------------------ arriving */
+
+  .enter { animation: rise 240ms var(--arrive) backwards; }
+  .enter-soft { animation: fade 240ms ease-out backwards; }
+  .swap { animation: fade 200ms ease-out; }
+  .swap-text { animation: rise-small 200ms var(--arrive); }
+  .approval-card.enter { animation: card 360ms var(--spring) backwards; }
+  .msg-user.enter { animation: send 280ms var(--arrive) backwards; }
+  .notice { animation: rise 240ms var(--arrive) backwards; }
+  .home > * { animation: rise 320ms var(--arrive) backwards; }
+  .home > :nth-child(2) { animation-delay: 50ms; }
+  .home > :nth-child(3) { animation-delay: 100ms; }
+  .home-row { transition: background-color 120ms ease-out; }
+  .home-todo .icon-btn { transition: background-color 120ms ease-out, opacity 120ms ease-out; }
+  .menu { animation: menu 160ms var(--arrive); transform-origin: top left; }
+  .setup-page.arriving > * { animation: rise 320ms var(--arrive) backwards; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes rise-small { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes card { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+  @keyframes send { from { opacity: 0; transform: translate(12px, 12px) scale(0.96); } }
+  @keyframes menu { from { opacity: 0; transform: translateY(-4px) scale(0.96); } }
+
+  /* ------------------------------------------------------------ the app opens */
+
+  #sidebar { animation: from-left 420ms var(--arrive) backwards; }
+  #topbar { animation: from-top 420ms var(--arrive) 60ms backwards; }
+  #composer-wrap { animation: rise 420ms var(--arrive) 120ms backwards; }
+
+  @keyframes from-left { from { opacity: 0; transform: translateX(-16px); } }
+  @keyframes from-top { from { opacity: 0; transform: translateY(-8px); } }
+
+  /* ------------------------------------------------------------ opening and closing */
+
+  #dialog-backdrop {
+    transition: opacity 160ms ease-out, display 160ms allow-discrete;
+  }
+  #dialog-backdrop[hidden] { opacity: 0; pointer-events: none; }
+  #dialog-backdrop .dialog { transition: transform 160ms ease-out; }
+  #dialog-backdrop[hidden] .dialog { transform: translateY(4px) scale(0.98); }
+
+  #changes-panel {
+    transition: transform 240ms var(--arrive), opacity 200ms ease-out, display 240ms allow-discrete;
+  }
+  #changes-panel[hidden] {
+    /* On its way out it no longer takes room in the grid. */
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 400px;
+    opacity: 0;
+    transform: translateX(32px);
+    pointer-events: none;
+  }
+
+  #latest-btn {
+    transition: transform 240ms var(--arrive), opacity 160ms ease-out, display 240ms allow-discrete,
+      background-color 120ms ease-out;
+  }
+  #latest-btn[hidden] { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+  .thinking-body, .tool-details, .plan-list {
+    transition: height 240ms var(--arrive), opacity 200ms ease-out, display 240ms allow-discrete;
+  }
+  .thinking-body[hidden], .tool-details[hidden], .plan-list[hidden] { height: 0; opacity: 0; overflow: hidden; }
+  .plan-list[hidden] { padding-top: 0; padding-bottom: 0; }
+  .thinking-toggle svg, .plan-head svg { transition: transform 200ms var(--arrive); }
+
+  @starting-style {
+    #dialog-backdrop { opacity: 0; }
+    #changes-panel { opacity: 0; transform: translateX(32px); }
+    #latest-btn { opacity: 0; transform: translateY(12px); }
+    .thinking-body, .tool-details, .plan-list { height: 0; opacity: 0; }
+  }
+
+  /* ------------------------------------------------------------ hover and press */
+
+  .btn, .icon-btn, #send-btn, .side-row, .side-task-row, .menu-item, .tool-line, .thinking-toggle, .plan-head {
+    transition: background-color 120ms ease-out, color 120ms ease-out, transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn:active, .icon-btn:active, #send-btn:active { transform: scale(0.95); }
+  .side-row:active, .side-task-row:active { transform: scale(0.985); }
+  .side-task-dot { transition: opacity 120ms ease-out, background-color 240ms ease-out; }
+  .choice label { transition: background-color 160ms ease-out, color 160ms ease-out; }
+  .switch { transition: background-color 160ms ease-out, box-shadow 160ms ease-out; }
+  .switch::before { transition: transform 160ms ease-out, background-color 160ms ease-out; }
+  .settings-tab { transition: background-color 120ms ease-out; }
+  .msg-user-tools { transition: opacity 120ms ease-out; }
+  #send-btn svg { animation: turn 280ms var(--spring); }
+  .attachment { animation: card 280ms var(--spring) backwards; }
+
+  @keyframes turn { from { opacity: 0; transform: rotate(-45deg) scale(0.5); } }
+
+  /* ------------------------------------------------------------ the plan */
+
+  .plan-step { transition: background-color 240ms ease-out, color 240ms ease-out; }
+  .plan-step.just-done .plan-mark svg { animation: check 400ms var(--spring); }
+
+  @keyframes check { from { opacity: 0; transform: scale(0.3) rotate(-20deg); } }
+
+  /* ------------------------------------------------------------ going on */
+
+  .activity-track { transition: opacity 200ms ease-out; }
+  .setup-fill { transition: transform 400ms ease-out; }
+  .setup-step.active .setup-mark::before { animation: breathe 1600ms steps(40) infinite; }
+  .activity-fill { transition: transform 400ms ease-out; }
+  /* The share comes once a second while Qwen4 starts: the bar runs evenly. */
+  .waking .activity-fill { transition: transform 1000ms linear; }
+
+  .side-task-dot.running { animation: breathe 1600ms steps(40) infinite; }
+  .model-dot.loading { animation: breathe 1200ms steps(30) infinite; }
+  .model-dot.arrived { animation: arrive-dot 600ms var(--spring); }
+
+  @keyframes wave {
+    0%, 60%, 100% { transform: none; opacity: 0.45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: none; }
+    20%, 60% { transform: translateX(-3px); }
+    40%, 80% { transform: translateX(3px); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: none; opacity: 1; }
+    50% { transform: scale(0.7); opacity: 0.45; }
+  }
+  @keyframes arrive-dot { from { transform: scale(0); } 40% { transform: scale(1.6); } }
+
+  /* ------------------------------------------------------------ the website panel and the hacker look */
+
+  .target-head { transition: background-color 120ms ease-out; }
+  .target-head svg { transition: transform 200ms var(--arrive); }
+  .working .target-sweep { animation: sweep 2400ms steps(60) infinite; }
+  #rain-over { transition: opacity 450ms ease-out; }
+  .target-steps li.now::after, :root[data-theme="matrix"] .home-title::after, #rain-over p::after { animation: cursor 1100ms steps(1) infinite; }
+
+  @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(334%); } }
+  @keyframes cursor { 50% { opacity: 0; } }
+}

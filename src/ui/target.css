@@ -1,0 +1,108 @@
+/* target.css — the panel about the website Qwen looks into (target-view.js). Colors come
+   from tokens.css only. */
+
+#target {
+  flex: none;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+#target[hidden], #target [hidden] { display: none; }
+
+.target-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+  color: var(--text-2);
+}
+
+.target-head:hover { background: var(--soft); }
+.target-chevron { display: inline-flex; flex: none; width: 16px; }
+.target-title { flex: none; font-weight: 600; color: var(--text); }
+
+.target-host {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--code);
+  color: var(--mint-mid);
+}
+
+.target-count {
+  flex: none;
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.target-body {
+  position: relative;
+  max-height: min(256px, 34vh);
+  margin: 4px 0 8px;
+  padding: 12px 16px;
+  overflow: hidden auto;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  font-family: var(--code);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.target-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 16px;
+  margin: 0;
+}
+
+.target-facts dt { color: var(--text-2); }
+.target-facts dd { margin: 0; overflow-wrap: anywhere; }
+.target-facts dd.bad { color: var(--rose-mid); }
+
+.target-steps { margin: 0; padding: 0; list-style: none; color: var(--text-2); }
+
+.target-facts:not([hidden]) + .target-steps {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.target-steps li { display: flex; gap: 8px; }
+.target-steps li::before { content: ">"; flex: none; }
+.target-step { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.target-steps li.last { color: var(--text); }
+.target-steps li.now::after { content: "▮"; flex: none; color: var(--mint-mid); }
+.target-failed { flex: none; color: var(--rose-mid); }
+.target-note { margin: 0; color: var(--text-2); }
+.target-steps:not([hidden]) + .target-note { margin-top: 8px; }
+
+/* A light goes along the top while he works. */
+.target-sweep { display: none; }
+
+.working .target-sweep {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 2px;
+  background: var(--mint-mid);
+}
+
+.target-head[aria-expanded="false"] svg { transform: rotate(-90deg); }
+
+/* With the plan open too, the conversation keeps its room: the plan shows the step he is on. */
+#target:has([aria-expanded="true"]):not([hidden]) ~ #plan .plan-list { max-height: 64px; }

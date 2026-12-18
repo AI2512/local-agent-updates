@@ -1,0 +1,140 @@
+/* dialog.css — the folder dialog: title, path, access choice, auto-run check,
+   actions and the error line. Split out of styles.css to keep every file
+   under about 350 lines. */
+
+#dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+
+#dialog-backdrop[hidden] { display: none; }
+
+.dialog {
+  background: var(--canvas);
+  border-radius: 24px;
+  box-shadow: var(--shadow-float);
+  padding: 24px;
+  width: 420px;
+  max-width: calc(100vw - 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dialog-title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin: 0;
+}
+
+.dialog-path {
+  font-family: var(--code);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-2);
+  overflow-wrap: break-word;
+}
+
+.dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialog-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* choice of two */
+
+.choice {
+  display: inline-flex;
+  background: var(--soft);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+  align-self: flex-start;
+}
+
+.choice label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sand-mid);
+  cursor: pointer;
+}
+
+.choice label:has(input:checked) {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  min-height: 28px;
+}
+
+.check-row input { accent-color: var(--ink); width: 16px; height: 16px; }
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.dialog-error {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--rose-fg);
+  background: var(--rose);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 0;
+}
+
+.dialog-note {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-2);
+  margin: 0;
+}
+/* What is new in an update. */
+.update-news { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0 0 0 20px; max-height: 40vh; overflow-y: auto; }
+
+/* What is new (changelog-view.js). */
+.changelog-dialog { width: 560px; }
+.changelog-head { display: flex; align-items: center; gap: 16px; }
+.changelog-about { margin: 4px 0 0; color: var(--text-2); font-size: 14px; line-height: 20px; }
+.changelog { display: flex; flex-direction: column; gap: 24px; max-height: min(56vh, 480px); overflow-y: auto; border-radius: 8px; }
+.changelog-version { display: flex; flex-direction: column; gap: 8px; }
+.changelog-name { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.changelog-part { margin: 8px 0 0; font-size: 14px; line-height: 20px; font-weight: 600; }
+.changelog-version > .changelog-part:first-child { margin-top: 0; }
+.changelog-items { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0 0 0 20px; font-size: 14px; line-height: 20px; }
+.changelog-items li::marker { color: var(--text-2); }
